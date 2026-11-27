@@ -1,0 +1,54 @@
+---
+import ChapterOutline from '../components/ChapterOutline.astro';
+import Preloader from '../components/Preloader.astro';
+import '../styles/experience.css';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f4ee" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="An interactive architectural journey through five chapters of stone, water and light." />
+    <title>AscelExplore — Where Vision Becomes Legacy · Immersive 3D Concept</title>
+    <link rel="icon" href="/brand/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <script is:inline>
+      function fitInterface() {
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        const compact = width < 960 || height < 540 || (height >= width && width <= 1100);
+        const fit = Math.min(width / 1920, height / 1080);
+        const scale = compact ? 1 : Math.min(4, Math.max(fit, Math.min(0.8, fit * 1.15)));
+        document.documentElement.style.setProperty('--ui-zoom', scale.toFixed(4));
+      }
+      fitInterface();
+      window.addEventListener('resize', fitInterface);
+      history.scrollRestoration = 'manual';
+    </script>
+  </head>
+  <body class="is-preloading">
+    <ChapterOutline />
+    <canvas id="webgl" aria-hidden="true"></canvas>
+    <Preloader />
+    <div id="ui-root" aria-hidden="true"></div>
+    <div id="scroll-content" aria-hidden="true"></div>
+    <noscript>Enable JavaScript to enter the interactive AscelExplore world.</noscript>
+    <script is:inline type="module">
+      try {
+        const { experience } = await import('/assets/main-guVyjzXG.js');
+        import('/scene/architectural-details.js')
+          .then(({ installDetails }) => installDetails(experience))
+          .catch(error => console.error('Architectural fixtures could not load', error));
+      } catch (error) {
+        console.error('Unable to start the AscelExplore scene', error);
+        const loader = document.querySelector('.preloader__inner');
+        loader.replaceChildren(document.createTextNode('The 3D scene could not start. Check WebGL support and reload.'));
+      }
+    </script>
+  </body>
+</html>

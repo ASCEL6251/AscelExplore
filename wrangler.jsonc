@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ascelexplore",
+  "compatibility_date": "2026-11-27",
+  "main": "./src/worker.js",
+  "assets": {
+    "directory": "./dist"
+  }
+}
