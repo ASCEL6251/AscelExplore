@@ -14,7 +14,8 @@ export default {
     try {
       const asset = await fetch(new URL(pathname, sceneOrigin), {
         method: request.method,
-        redirect: 'error'
+        redirect: 'manual',
+        signal: AbortSignal.timeout(12000)
       });
       if (asset.status === 404) return new Response('Scene asset not found', { status: 404 });
       if (asset.ok) {
